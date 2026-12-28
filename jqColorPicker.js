@@ -210,8 +210,8 @@
             a = colors.alpha * _$alpha._width,
             translate3d = _GPU ? 'translate3d' : '',
             triggerValue = _$trigger[0].value,
-            hasNoValue = _$trigger[0].hasAttribute('value') && // question this
-                triggerValue === '' && toggled !== undefined;
+            hasNoValue = triggerValue === '' && toggled !== undefined &&
+                (_$trigger.is('input') || _$trigger[0].hasAttribute('value'));
 
         _$xy_slider._css = {
             backgroundColor: 'rgb(' +

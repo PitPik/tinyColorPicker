@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Clearing a color input</title>
+<input id="dynamic">
+<input id="initial" value="#123456">
+<pre id="result">Running</pre>
+<script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+<script src="../colors.js"></script>
+<script src="../jqColorPicker.js"></script>
+<script>
+    $.fx.off = true;
+    $('#dynamic').val('#123456');
+    $('input').colorPicker({animationSpeed: 0});
+
+    $('input').each(function() {
+        var field = $(this).trigger('focusin');
+        field.val('').trigger('change');
+        $(document.body).trigger('mousedown');
+        if (field.val() !== '' || this.style.backgroundColor !== '') {
+            throw new Error('Cleared input was repopulated: ' + this.id);
+        }
+    });
+    $('#result').text('Passed');
+</script>
